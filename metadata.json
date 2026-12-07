@@ -1,0 +1,6 @@
+{
+  "name": "Royal Goa Adventures",
+  "description": "Book Atlantiz Casino packages with extra on-table credit, the Grand Island scuba and water sports combo, and the new Jet Car experience in Goa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0a0a0b;
+  --color-gold: #ffb800;
+  --color-copper: #c87046;
+  --color-ocean-mist: #e6eeff;
+  --color-muted-foreground: hsl(240 5% 65%);
+
+  --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Iowan Old Style", Baskerville, "Times New Roman", Georgia, serif;
+
+  --animate-shelf-panel: shelf-panel 0.5s cubic-bezier(0.2, 0.72, 0.24, 1) both;
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@keyframes shelf-panel {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shelf-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+:root {
+  --background: 240 4% 4%;
+  --foreground: 240 6% 96%;
+  --card: 240 5% 6%;
+  --card-foreground: 240 6% 96%;
+  --popover: 240 5% 6%;
+  --popover-foreground: 240 6% 96%;
+  --primary: 43 100% 50%;
+  --primary-foreground: 240 4% 4%;
+  --secondary: 240 4% 12%;
+  --secondary-foreground: 240 6% 96%;
+  --muted: 240 4% 12%;
+  --muted-foreground: 240 5% 65%;
+  --accent: 220 100% 50%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 240 4% 18%;
+  --input: 240 4% 18%;
+  --ring: 43 100% 50%;
+  --radius: 0.75rem;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0b;
+  color: hsl(var(--foreground));
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: #ffb800;
+  color: #0a0a0b;
+}
+
+.shelf-rise {
+  animation: shelf-rise 0.45s cubic-bezier(0.2, 0.72, 0.24, 1) both;
+}
